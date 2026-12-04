@@ -1,8 +1,10 @@
 # HTTPS lo pone Cloudflare Tunnel; aquí solo HTTP dentro de la red Docker.
 :80 {
-	encode zstd gzip
+	# Los avisos en vivo (SSE, rutas .../stream) van sin comprimir para que lleguen al instante.
+	@compressible not path_regexp /stream$
+	encode @compressible zstd gzip
 
-	# API y WebSocket del backend (Spring Boot)
+	# API y avisos en vivo del backend (Spring Boot)
 	handle /api/* {
 		reverse_proxy backend:8080
 	}

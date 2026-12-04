@@ -50,6 +50,21 @@ public class Photo {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Column(name = "display_path")
+    private String displayPath;
+
+    @Column(name = "thumb_path")
+    private String thumbPath;
+
+    @Column(nullable = false)
+    private int attempts;
+
+    @Column(name = "processed_at")
+    private Instant processedAt;
+
+    @Column(name = "last_error")
+    private String lastError;
+
     protected Photo() {}
 
     public Photo(UUID id, UUID eventId, UUID guestId, UUID albumId, UUID challengeId,
@@ -66,7 +81,47 @@ public class Photo {
         this.createdAt = Instant.now();
     }
 
+    /** Versiones listas: según la moderación del evento queda visible o esperando aprobación. */
+    public void markProcessed(String displayPath, String thumbPath, int width, int height, boolean needsApproval) {
+        this.displayPath = displayPath;
+        this.thumbPath = thumbPath;
+        this.width = width;
+        this.height = height;
+        this.processedAt = Instant.now();
+        this.lastError = null;
+        this.status = needsApproval ? PhotoStatus.pending : PhotoStatus.approved;
+    }
+
+    public void markFailed(String error) {
+        this.status = PhotoStatus.failed;
+        this.lastError = error;
+    }
+
+    public void recordError(String error) {
+        this.lastError = error;
+    }
+
+    public void approve() {
+        requireProcessed();
+        this.status = PhotoStatus.approved;
+    }
+
+    public void hide() {
+        requireProcessed();
+        this.status = PhotoStatus.hidden;
+    }
+
+    private void requireProcessed() {
+        if (displayPath == null) throw new IllegalStateException("La foto todavía no está procesada");
+    }
+
     public UUID getId() { return id; }
+    public String getDisplayPath() { return displayPath; }
+    public String getThumbPath() { return thumbPath; }
+    public Integer getWidth() { return width; }
+    public Integer getHeight() { return height; }
+    public int getAttempts() { return attempts; }
+    public String getLastError() { return lastError; }
     public UUID getEventId() { return eventId; }
     public UUID getGuestId() { return guestId; }
     public UUID getAlbumId() { return albumId; }

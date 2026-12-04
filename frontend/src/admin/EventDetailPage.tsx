@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router";
 import { admin, type EventDetail } from "../api";
+import { ModerationSection } from "./ModerationSection";
 
 export function EventDetailPage() {
   const { id = "" } = useParams();
@@ -30,8 +31,10 @@ export function EventDetailPage() {
         <img src={admin.qrUrl(event.id)} alt={`Código QR para ${event.guestUrl}`} width={240} height={240} />
         <a href={event.guestUrl} target="_blank" rel="noreferrer">{event.guestUrl}</a>
         <a className="button" href={admin.qrUrl(event.id)} download={`qr-${event.slug}.svg`}>Descargar QR</a>
+        <a href={`/e/${event.slug}/galeria`} target="_blank" rel="noreferrer">Ver galería pública</a>
       </section>
 
+      <ModerationSection eventId={event.id} preModeration={event.moderation === "pre"} />
       <AlbumsSection event={event} onChange={reload} />
       <ChallengesSection event={event} onChange={reload} />
     </main>

@@ -42,6 +42,20 @@ public class PhotoStorage {
         return relative.toString().replace('\\', '/');
     }
 
+    public Path resolve(String relativePath) {
+        var path = root.resolve(relativePath).normalize();
+        if (!path.startsWith(root.normalize())) throw new IllegalArgumentException("Ruta fuera de la carpeta de fotos");
+        return path;
+    }
+
+    public static String displayPath(String eventSlug, java.util.UUID photoId) {
+        return eventSlug + "/display/" + photoId + ".jpg";
+    }
+
+    public static String thumbPath(String eventSlug, java.util.UUID photoId) {
+        return eventSlug + "/thumbs/" + photoId + ".jpg";
+    }
+
     public void delete(String relativePath) {
         try {
             Files.deleteIfExists(root.resolve(relativePath));

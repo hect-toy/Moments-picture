@@ -7,9 +7,9 @@ COPY src src
 RUN mvn -B -q package -DskipTests
 
 FROM eclipse-temurin:21-jre
-# libvips para procesar fotos (fase 1), curl para el healthcheck.
+# libvips procesa las fotos; el plugin libde265 le permite leer HEIC de iPhone. curl es para el healthcheck.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends libvips-tools curl \
+ && apt-get install -y --no-install-recommends libvips-tools libheif-plugin-libde265 curl \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /src/target/moments-backend-*.jar app.jar

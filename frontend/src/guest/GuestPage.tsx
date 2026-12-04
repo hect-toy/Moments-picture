@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { ApiError, guest, uploadPhoto, type PublicEvent } from "../api";
 import { load, save } from "../lib/storage";
 import { runQueue, type QueueItem } from "./uploadQueue";
@@ -39,6 +39,7 @@ export function GuestPage() {
   return (
     <main className="page">
       <h1>{event.name}</h1>
+      <Link to={`/e/${slug}/galeria`}>Ver las fotos del evento</Link>
       {session ? (
         <Uploader event={event} session={session} />
       ) : (
