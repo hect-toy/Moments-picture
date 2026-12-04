@@ -10,12 +10,28 @@ spring:
   servlet:
     multipart:
       max-file-size: 30MB
-      max-request-size: 200MB
+      max-request-size: 31MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
 
 server:
   port: 8080
   shutdown: graceful
+  servlet:
+    session:
+      timeout: 12h
+      cookie:
+        http-only: true
+        same-site: strict
+        secure: ${SESSION_COOKIE_SECURE:false}
 
 moments:
+  public-url: ${PUBLIC_URL:http://localhost:8080}
   storage:
     photos-dir: ${PHOTOS_DIR:/data/photos}
+  admin:
+    email: ${MOMENTS_ADMIN_EMAIL:}
+    password: ${MOMENTS_ADMIN_PASSWORD:}
+    name: ${MOMENTS_ADMIN_NAME:}

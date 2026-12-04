@@ -24,6 +24,11 @@ services:
       DATABASE_USER: ${POSTGRES_USER}
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
       PHOTOS_DIR: /data/photos
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      MOMENTS_ADMIN_EMAIL: ${MOMENTS_ADMIN_EMAIL}
+      MOMENTS_ADMIN_PASSWORD: ${MOMENTS_ADMIN_PASSWORD}
+      MOMENTS_ADMIN_NAME: ${MOMENTS_ADMIN_NAME:-Organizador}
     volumes:
       - photos:/data/photos
     depends_on:
