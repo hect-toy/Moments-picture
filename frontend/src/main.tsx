@@ -5,6 +5,7 @@ import { AuthProvider, RequireAuth } from "./admin/AuthContext";
 import { EventDetailPage } from "./admin/EventDetailPage";
 import { EventsPage } from "./admin/EventsPage";
 import { LoginPage } from "./admin/LoginPage";
+import { GalleryPage } from "./gallery/GalleryPage";
 import { GuestPage } from "./guest/GuestPage";
 import { Home } from "./pages/Home";
 import "./styles.css";
@@ -12,6 +13,7 @@ import "./styles.css";
 const router = createBrowserRouter([
   { path: "/", element: <Home /> },
   { path: "/e/:slug", element: <GuestPage /> },
+  { path: "/e/:slug/galeria", element: <GalleryPage /> },
   {
     path: "/admin",
     element: (

@@ -31,6 +31,27 @@ export interface EventDetail extends EventSummary {
 export interface PublicEvent { slug: string; name: string; albums: Album[]; challenges: Challenge[] }
 export interface Me { id: string; email: string; name: string }
 export interface Joined { guestId: string; displayName: string; token: string }
+export interface GalleryPhoto {
+  id: string;
+  guestName: string;
+  albumId: string | null;
+  challengeId: string | null;
+  width: number | null;
+  height: number | null;
+  createdAt: string;
+  thumbUrl: string;
+  displayUrl: string;
+}
+
+export interface PageCursor { beforeTime: string; beforeId: string }
+
+function pageQuery(params: Record<string, string | undefined>): string {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (v) q.set(k, v);
+  const s = q.toString();
+  return s ? `?${s}` : "";
+}
+
 export interface PhotoView { id: string; status: PhotoStatus; albumId: string | null; challengeId: string | null; createdAt: string }
 
 /** Error de la API con el mensaje que manda el servidor (ProblemDetail.detail). */
@@ -96,6 +117,13 @@ export const admin = {
       body: JSON.stringify({ active }),
     }),
   qrUrl: (id: string) => `/api/admin/events/${id}/qr.svg`,
+  photos: (id: string, status: PhotoStatus, cursor?: PageCursor) =>
+    request<GalleryPhoto[]>(`/api/admin/events/${id}/photos${pageQuery({ status, ...cursor })}`),
+  approve: (id: string, photoId: string) =>
+    request<GalleryPhoto>(`/api/admin/events/${id}/photos/${photoId}/approve`, { method: "POST" }),
+  hide: (id: string, photoId: string) =>
+    request<GalleryPhoto>(`/api/admin/events/${id}/photos/${photoId}/hide`, { method: "POST" }),
+  streamUrl: (id: string) => `/api/admin/events/${id}/stream`,
 };
 
 export const guest = {
@@ -109,6 +137,9 @@ export const guest = {
     request<PhotoView[]>(`/api/events/${encodeURIComponent(slug)}/photos/mine`, {
       headers: { "X-Guest-Token": token },
     }),
+  gallery: (slug: string, cursor?: PageCursor) =>
+    request<GalleryPhoto[]>(`/api/events/${encodeURIComponent(slug)}/gallery${pageQuery({ ...cursor })}`),
+  streamUrl: (slug: string) => `/api/events/${encodeURIComponent(slug)}/stream`,
 };
 
 export interface UploadOptions { albumId?: string; challengeId?: string }

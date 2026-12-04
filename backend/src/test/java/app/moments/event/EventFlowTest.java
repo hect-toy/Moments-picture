@@ -25,34 +25,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 class EventFlowTest extends IntegrationTestBase {
 
-    static final byte[] JPEG = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xE0, 0, 0x10, 'J', 'F', 'I', 'F', 0, 1, 1, 0};
-
     @Autowired OrganizerRepository organizers;
     @Autowired PasswordEncoder encoder;
-
-    MockHttpSession login(String email, String password) throws Exception {
-        var result = mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"email\":\"" + email + "\",\"password\":\"" + password + "\"}"))
-                .andExpect(status().isOk())
-                .andReturn();
-        return (MockHttpSession) result.getRequest().getSession(false);
-    }
-
-    String createEvent(MockHttpSession session, String name) throws Exception {
-        var json = mvc.perform(post("/api/admin/events").session(session).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"name\":\"" + name + "\",\"moderation\":\"post\"}"))
-                .andExpect(status().isCreated())
-                .andReturn().getResponse().getContentAsString();
-        return json;
-    }
-
-    String joinAsGuest(String slug, String name) throws Exception {
-        var json = mvc.perform(post("/api/events/" + slug + "/guests").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"displayName\":\"" + name + "\"}"))
-                .andExpect(status().isCreated())
-                .andReturn().getResponse().getContentAsString();
-        return JsonPath.read(json, "$.token");
-    }
 
     @Test
     void organizadorCreaEventoEInvitadoSubeFoto() throws Exception {
