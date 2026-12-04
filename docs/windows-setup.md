@@ -33,10 +33,10 @@ En `.env` cambia las contraseñas y pon `NAS_HOST`, `NAS_SHARE`, `NAS_USER` y `N
 docker compose up -d --build
 ```
 
-Abre http://localhost:8080/api/health. Debe responder:
+Abre http://localhost:8080 para ver la página de inicio con el estado del servidor, o http://localhost:8080/api/health. Debe responder:
 
 ```json
-{"status":"ok","checks":{"database":"ok","redis":"ok","storage":"ok"}}
+{"status":"ok","checks":{"database":"ok","storage":"ok"}}
 ```
 
 Si `storage` dice `error`, revisa la IP, el usuario y la contraseña del NAS, y que el usuario tenga permiso de escritura.
@@ -47,7 +47,7 @@ Si `storage` dice `error`, revisa la IP, el usuario y la contraseña del NAS, y 
 
 1. Necesitas un dominio gestionado en Cloudflare (cuenta gratuita).
 2. En el panel de Cloudflare: Zero Trust → Networks → Tunnels → Create a tunnel → tipo "Cloudflared". Copia el token.
-3. En la configuración del túnel añade un "Public hostname", por ejemplo `fotos.tudominio.com`, con servicio `http://caddy:80`.
+3. En la configuración del túnel añade un "Public hostname", por ejemplo `fotos.tudominio.com`, con servicio `http://web:80`.
 4. Pega el token en `CLOUDFLARE_TUNNEL_TOKEN` dentro de `.env` y arranca con el perfil del túnel:
 
 ```powershell

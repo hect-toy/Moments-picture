@@ -1,0 +1,6 @@
+# Para desarrollar: solo PostgreSQL, con el puerto 5432 abierto en tu PC.
+# Uso: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d postgres
+services:
+  postgres:
+    ports:
+      - "5432:5432"

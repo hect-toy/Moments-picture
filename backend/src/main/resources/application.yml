@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: moments
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/moments}
+    username: ${DATABASE_USER:moments}
+    password: ${DATABASE_PASSWORD:moments}
+  flyway:
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 200MB
+
+server:
+  port: 8080
+  shutdown: graceful
+
+moments:
+  storage:
+    photos-dir: ${PHOTOS_DIR:/data/photos}
