@@ -1,0 +1,13 @@
+# Proxy interno. HTTPS lo pone Cloudflare Tunnel; aquí solo HTTP dentro de la red Docker.
+:80 {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy api:3000
+	}
+
+	# En la fase 1 aquí se servirán la app de invitados, el panel y el reproductor.
+	handle {
+		reverse_proxy api:3000
+	}
+}
