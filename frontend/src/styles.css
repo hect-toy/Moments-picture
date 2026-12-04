@@ -57,3 +57,59 @@ body {
 
 .checks li[data-check="ok"] strong { color: var(--ok); }
 .checks li[data-check="error"] strong { color: var(--error); }
+
+a { color: inherit; }
+h1 { margin: 0 0 0.5rem; }
+h2 { margin: 0; font-size: 1.125rem; }
+.muted { color: var(--muted); }
+.stack { display: grid; gap: 1rem; }
+.row { display: flex; gap: 0.5rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.row input { flex: 1; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.field { display: grid; gap: 0.25rem; border: 0; padding: 0; margin: 0; }
+.field > span, .field > legend { font-weight: 600; font-size: 0.875rem; }
+
+input, select, button, .button, .upload-button {
+  font: inherit;
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  padding: 0 0.75rem;
+  background: var(--card);
+  color: var(--text);
+}
+
+button, .button, .upload-button { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+button:disabled, .upload-button.disabled { opacity: 0.6; cursor: default; }
+button.link { border: 0; background: none; text-decoration: underline; min-height: auto; padding: 0; }
+
+.primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+
+.upload-button { min-height: 3.5rem; font-size: 1.125rem; }
+.upload-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { border-radius: 999px; min-height: 2.25rem; }
+.chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.list li { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+
+.queue { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.queue li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.queue .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.queue progress { width: 6rem; }
+.ok { color: var(--ok); }
+.error { color: var(--error); }
+
+.qr img { background: #fff; padding: 0.5rem; border-radius: 0.5rem; justify-self: start; }
+.qr a { word-break: break-all; }
+.toggle { display: inline-flex; gap: 0.25rem; align-items: center; }
+.toggle input { min-height: auto; }

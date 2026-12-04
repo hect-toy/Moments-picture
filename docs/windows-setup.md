@@ -25,7 +25,7 @@ copy .env.example .env
 notepad .env
 ```
 
-En `.env` cambia las contraseñas y pon `NAS_HOST`, `NAS_SHARE`, `NAS_USER` y `NAS_PASSWORD` con los datos del paso 1.
+En `.env` cambia las contraseñas y pon `NAS_HOST`, `NAS_SHARE`, `NAS_USER` y `NAS_PASSWORD` con los datos del paso 1. Pon también tu correo y una contraseña en `MOMENTS_ADMIN_EMAIL` y `MOMENTS_ADMIN_PASSWORD`: con ellos entras al panel en http://localhost:8080/admin.
 
 ## 4. Arrancar
 
@@ -55,6 +55,8 @@ docker compose --profile tunnel up -d
 ```
 
 Ahora `https://fotos.tudominio.com/api/health` responde desde tu PC, sin abrir puertos en el router.
+
+Para que los QR apunten al túnel, en `.env` pon `PUBLIC_URL=https://fotos.tudominio.com` y `SESSION_COOKIE_SECURE=true`, y vuelve a arrancar con `docker compose --profile tunnel up -d`.
 
 ## Detener
 

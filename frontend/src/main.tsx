@@ -1,11 +1,31 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createBrowserRouter, Outlet, RouterProvider } from "react-router";
+import { AuthProvider, RequireAuth } from "./admin/AuthContext";
+import { EventDetailPage } from "./admin/EventDetailPage";
+import { EventsPage } from "./admin/EventsPage";
+import { LoginPage } from "./admin/LoginPage";
+import { GuestPage } from "./guest/GuestPage";
 import { Home } from "./pages/Home";
 import "./styles.css";
 
-// Las rutas de invitados (/e/:codigo), panel del organizador (/admin) y pantallas (/pantalla) llegan en la fase 1.
-const router = createBrowserRouter([{ path: "/", element: <Home /> }]);
+const router = createBrowserRouter([
+  { path: "/", element: <Home /> },
+  { path: "/e/:slug", element: <GuestPage /> },
+  {
+    path: "/admin",
+    element: (
+      <AuthProvider>
+        <Outlet />
+      </AuthProvider>
+    ),
+    children: [
+      { path: "entrar", element: <LoginPage /> },
+      { index: true, element: <RequireAuth><EventsPage /></RequireAuth> },
+      { path: "eventos/:id", element: <RequireAuth><EventDetailPage /></RequireAuth> },
+    ],
+  },
+]);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

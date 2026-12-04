@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { fetchHealth, type Health } from "../api";
 
 const LABELS: Record<string, string> = {
@@ -26,6 +27,8 @@ export function Home() {
     <main className="page">
       <h1>Moments</h1>
       <p className="lead">Comparte tus mejores momentos.</p>
+
+      <p><Link to="/admin">Panel del organizador</Link></p>
 
       <section aria-labelledby="estado">
         <h2 id="estado">Estado del servidor</h2>

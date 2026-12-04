@@ -4,41 +4,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import app.moments.TestcontainersConfig;
-import java.io.IOException;
+import app.moments.IntegrationTestBase;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.context.annotation.Import;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import org.springframework.test.web.servlet.MockMvc;
 
-@SpringBootTest
-@AutoConfigureMockMvc
-@Import(TestcontainersConfig.class)
-class HealthControllerTest {
-
-    static final Path PHOTOS;
-
-    static {
-        try {
-            PHOTOS = Files.createTempDirectory("moments-photos");
-        } catch (IOException e) {
-            throw new IllegalStateException(e);
-        }
-    }
-
-    @DynamicPropertySource
-    static void storage(DynamicPropertyRegistry registry) {
-        registry.add("moments.storage.photos-dir", PHOTOS::toString);
-    }
-
-    @Autowired
-    MockMvc mvc;
+class HealthControllerTest extends IntegrationTestBase {
 
     @Test
     void respondeOkCuandoBaseDeDatosYCarpetaEstanBien() throws Exception {
