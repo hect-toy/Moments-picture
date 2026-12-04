@@ -1,6 +1,11 @@
 node_modules/
 dist/
+target/
 coverage/
 .env
 *.log
 data/
+.idea/
+*.iml
+.vscode/
+*.tsbuildinfo

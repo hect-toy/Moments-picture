@@ -1,13 +1,16 @@
-# Proxy interno. HTTPS lo pone Cloudflare Tunnel; aquí solo HTTP dentro de la red Docker.
+# HTTPS lo pone Cloudflare Tunnel; aquí solo HTTP dentro de la red Docker.
 :80 {
 	encode zstd gzip
 
+	# API y WebSocket del backend (Spring Boot)
 	handle /api/* {
-		reverse_proxy api:3000
+		reverse_proxy backend:8080
 	}
 
-	# En la fase 1 aquí se servirán la app de invitados, el panel y el reproductor.
+	# Web de invitados, panel y pantallas (React). Las rutas desconocidas cargan index.html.
 	handle {
-		reverse_proxy api:3000
+		root * /srv
+		try_files {path} /index.html
+		file_server
 	}
 }
